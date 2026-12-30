@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataset-lens"
+version = "0.1.0"
+description = "CLI tool for tabular ML experimentation, evaluation, and prediction"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "joblib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+dataset-lens = "dataset_lens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
